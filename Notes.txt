@@ -1,0 +1,33 @@
+Activating the Python Virtual Environment
+
+PowerShell has execution policies that may prevent activation scripts from running. To temporarily bypass this restriction for the current terminal session, use the following commands.
+
+Every time you reopen the project terminal, follow these steps:
+
+Temporarily allow script execution for this session:
+
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+
+Activate the virtual environment:
+
+.\.venv\Scripts\Activate.ps1
+
+Check the installed packages:
+
+pip list
+
+Install or update packages if required:
+
+pip install -r requirements.txt
+
+Once activated, the terminal prompt should display (.venv).
+
+Note: The execution policy bypass applies only to the current PowerShell process. You need to repeat the first two commands whenever you open a new terminal session.
+
+Opening the Jupyter notebook , make sure to use the registered environment :
+- After activating the .venv environment, run the below command :
+python -m pip install ipykernel then
+- Register the environment 
+python -m ipykernel install --user --name telco-venv --display-name "Python (Telco .venv)"
+
+So now while opening the respective notebook, you can select this specific kernel.
